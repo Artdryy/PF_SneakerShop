@@ -5,15 +5,14 @@ const cors = require('cors');
 const swaggerUI = require('swagger-ui-express');
 const swaggerJsDoc = require('swagger-jsdoc');
 
-// Rutas (Las crearemos en un momento para que no de error)
-const sneakerRoutes = require('./routes/sneakers');
-const authRoutes = require('./routes/auth');
+const sneakerRoutes = require('../routes/sneakers');
+const authRoutes = require('../routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
 
 // Middleware Global
-app.use(express.json()); // Parsing de JSON body
+app.use(express.json());
 
 // Configuración de CORS
 app.use(cors({
@@ -29,10 +28,10 @@ const swaggerSpec = {
             version: "1.0.0"
         },
         servers: [
-            { url: "http://localhost:4000" } // Cambiarás esto luego por la IP de OCI
+            { url: "http://localhost:4000" }
         ]
     },
-    apis: [`${__dirname}/routes/*.js`] // ¡Ojo aquí! Leerá los comentarios de tus rutas
+    apis: [`${__dirname}/routes/*.js`]
 };
 
 // Ruta de documentación
